@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Alterar Funcionário</title>
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        Alterar Funcionário
+    </div>
+    <nav>
+        <a th:href="@{/funcionario}">
+            Voltar
+        </a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <form th:action="@{/funcionario/{id}/atualizar(id=${usuario.id})}" th:object="${usuario}" method="POST">
+
+        <div class="input-group">
+            <label>Nome Completo</label>
+            <input type="text" th:field="*{nome}" placeholder="Nome completo">
+            <span th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}" style="color: red; font-size: 0.9em;"></span>
+        </div>
+
+        <div class="input-group">
+            <label>Cargo</label>
+            <input type="text" th:field="*{cargo}" placeholder="Cargo do funcionário">
+            <span th:if="${#fields.hasErrors('cargo')}" th:errors="*{cargo}" style="color: red; font-size: 0.9em;"></span>
+        </div>
+
+        <div class="input-group">
+            <label>Usuário</label>
+            <input type="text" th:field="*{usuario}" placeholder="Nome de usuário">
+            <span th:if="${#fields.hasErrors('usuario')}" th:errors="*{usuario}" style="color: red; font-size: 0.9em;"></span>
+        </div>
+
+        <div class="input-group">
+            <label>Senha</label>
+            <input type="password" th:field="*{senha}" placeholder="Senha">
+            <span th:if="${#fields.hasErrors('senha')}" th:errors="*{senha}" style="color: red; font-size: 0.9em;"></span>
+        </div>
+
+        <button type="submit">
+            Atualizar
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
+

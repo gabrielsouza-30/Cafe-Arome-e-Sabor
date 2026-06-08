@@ -1,0 +1,478 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+
+    min-height: 100vh;
+
+    font-family: 'Poppins', sans-serif;
+
+    background:
+            linear-gradient(
+                    rgba(248,240,230,0.70),
+                    rgba(235,220,200,0.75)
+            ),
+
+            url('https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=2070&auto=format&fit=crop');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    padding: 30px;
+}
+
+/* EFEITO DE LUZ */
+
+body::before{
+
+    content: "";
+
+    position: fixed;
+
+    width: 700px;
+    height: 700px;
+
+    background: radial-gradient(
+            rgba(255,255,255,0.35),
+            transparent 70%
+    );
+
+    top: -250px;
+    left: -180px;
+
+    animation: luz 10s infinite alternate;
+
+    z-index: -1;
+}
+
+@keyframes luz{
+
+    from{
+        transform: translateY(0px);
+    }
+
+    to{
+        transform: translateY(35px);
+    }
+
+}
+
+/* HEADER */
+
+header{
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 30px;
+
+    margin-bottom: 30px;
+
+    border-radius: 20px;
+
+    background: rgba(255,248,240,0.88);
+
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+            0px 10px 30px rgba(90,60,30,0.15);
+}
+
+header a{
+
+    text-decoration: none;
+
+    color: #5a341d;
+
+    font-weight: 600;
+}
+
+/* CONTAINER */
+
+.container{
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    padding: 30px;
+
+    border-radius: 30px;
+
+    background: rgba(255,248,240,0.88);
+
+    backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255,255,255,0.45);
+
+    box-shadow:
+            0px 15px 45px rgba(90,60,30,0.18),
+            0px 0px 25px rgba(255,255,255,0.20);
+
+    animation: aparecer 0.8s ease;
+}
+
+/* LOGIN */
+
+.login-container{
+
+    width: 430px;
+
+    margin: auto;
+    margin-top: 60px;
+
+    padding: 50px;
+
+    border-radius: 30px;
+
+    background: rgba(255,248,240,0.88);
+
+    backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255,255,255,0.45);
+
+    box-shadow:
+            0px 15px 45px rgba(90,60,30,0.18);
+}
+
+/* ANIMAÇÃO */
+
+@keyframes aparecer{
+
+    from{
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0px);
+    }
+
+}
+
+/* LOGO */
+
+.logo{
+
+    text-align: center;
+
+    margin-bottom: 35px;
+
+    font-size: 28px;
+
+    font-weight: 700;
+
+    color: #5a341d;
+}
+
+.logo-icon{
+
+    font-size: 60px;
+
+    margin-bottom: 12px;
+}
+
+.logo h1{
+
+    font-size: 42px;
+
+    font-weight: 700;
+
+    color: #5a341d;
+
+    margin-bottom: 10px;
+}
+
+.logo p{
+
+    color: #8a6347;
+
+    font-size: 14px;
+}
+
+/* SECTIONS */
+
+.section{
+
+    margin-bottom: 30px;
+}
+
+/* INPUTS */
+
+.input-group{
+
+    margin-bottom: 22px;
+}
+
+label{
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #6b4328;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+input,
+select{
+
+    width: 100%;
+
+    padding: 16px;
+
+    margin-bottom: 15px;
+
+    border: 2px solid transparent;
+
+    border-radius: 14px;
+
+    background: rgba(255,255,255,0.95);
+
+    color: #4a2c1d;
+
+    font-size: 15px;
+
+    transition: 0.3s;
+}
+
+input:focus,
+select:focus{
+
+    outline: none;
+
+    border-color: #c58b45;
+
+    box-shadow:
+            0px 0px 18px rgba(197,139,69,0.25);
+}
+
+/* BOTÃO */
+
+button{
+
+    width: 100%;
+
+    padding: 16px;
+
+    margin-top: 10px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background: linear-gradient(
+            135deg,
+            #b87333,
+            #d9a066
+    );
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:hover{
+
+    transform: translateY(-4px);
+
+    box-shadow:
+            0px 12px 25px rgba(184,115,51,0.28);
+}
+
+/* TABELA */
+
+table{
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin-top: 20px;
+}
+
+table th,
+table td{
+
+    padding: 14px;
+
+    text-align: center;
+
+    border-bottom: 1px solid #ddd;
+}
+
+table th{
+
+    background: #b87333;
+
+    color: white;
+}
+
+/* STATUS */
+
+.alerta{
+
+    color: red;
+
+    font-weight: bold;
+}
+
+.normal{
+
+    color: green;
+
+    font-weight: bold;
+}
+
+/* LINKS */
+
+.links{
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 18px;
+}
+
+.links a{
+
+    color: #8a5b3d;
+
+    text-decoration: none;
+
+    font-size: 13px;
+}
+
+/* TEXTO FINAL */
+
+.footer-text{
+
+    text-align: center;
+
+    margin-top: 28px;
+
+    color: #7b5a45;
+
+    font-size: 12px;
+}
+
+/* RESPONSIVO */
+
+@media(max-width: 768px){
+
+    .container,
+    .login-container{
+
+        width: 100%;
+
+        padding: 25px;
+    }
+
+    header{
+
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+}
+
+/* ===== MENSAGEM DE SUCESSO ===== */
+
+.success-message {
+    animation: slideDown 0.5s ease-out;
+    margin-bottom: 20px;
+}
+
+.success-content {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    border: 2px solid #047857;
+    border-radius: 8px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    color: white;
+}
+
+.success-icon {
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.success-text {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s ease;
+    font-weight: 300;
+}
+
+.close-btn:hover {
+    opacity: 0.8;
+}
+
+.success-message.fade-out {
+    animation: fadeOut 0.3s ease-out forwards;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}

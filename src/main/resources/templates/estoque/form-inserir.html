@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Movimentação</title>
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        Registrar Movimentação de Estoque
+    </div>
+    <nav>
+        <a th:href="@{/estoque}">
+            Voltar
+        </a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <form th:action="@{/estoque/salvar}" th:object="${movimentacaoEstoque}" method="POST">
+
+        <div class="input-group">
+            <label>Produto</label>
+            <select name="produtoId">
+                <option value="">Selecione um produto</option>
+                <option th:each="p : ${produtos}" th:value="${p.id}" th:text="${p.nome}"></option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Usuário</label>
+            <select name="usuarioId">
+                <option value="">Selecione um usuário</option>
+                <option th:each="u : ${usuarios}" th:value="${u.id}" th:text="${u.nome}"></option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Tipo de Movimentação</label>
+            <select th:field="*{tipo}">
+                <option value="">Selecione o tipo</option>
+                <option value="Entrada">Entrada</option>
+                <option value="Saída">Saída</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Quantidade</label>
+            <input type="number" th:field="*{quantidade}" placeholder="Quantidade" required>
+        </div>
+
+        <div class="input-group">
+            <label>Data</label>
+            <input type="date" th:field="*{data}" required>
+        </div>
+
+        <button type="submit">
+            Registrar
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
+

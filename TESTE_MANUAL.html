@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste Manual - Cadastro Funcionário</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 { color: #333; }
+        h2 { color: #666; margin-top: 0; }
+        .step {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #007bff;
+        }
+        code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="section">
+    <h1>🧪 Teste Manual - Mensagem de Sucesso ao Cadastrar Funcionário</h1>
+    <p>Este arquivo foi criado para te guiar através de um teste manual completo no navegador real.</p>
+</div>
+
+<div class="section">
+    <h2>📋 Passo 1: Fazer Login</h2>
+    <div class="step">
+        <strong>URL:</strong> <code>http://localhost:8082/login</code><br>
+        <strong>Usuário:</strong> <code>gerente</code><br>
+        <strong>Senha:</strong> <code>1234</code><br>
+        <strong>Ação:</strong> Clique em "Entrar" ou "Login"
+    </div>
+    <div class="warning">
+        ⚠️ Se receber erro 404, verifique se a aplicação está rodando:
+        <code>cd C:\Users\TIDEV41\Downloads\CafeAromaESabor\CafeAromaESabor && java -jar target\CafeAromaESabor-0.0.1-SNAPSHOT.jar</code>
+    </div>
+</div>
+
+<div class="section">
+    <h2>📋 Passo 2: Navegar até Funcionários</h2>
+    <div class="step">
+        <strong>URL esperada após login:</strong> Você deve estar vendo a página principal<br>
+        <strong>Ação:</strong> Procure por um link ou menu "Funcionários" e clique nele<br>
+        <strong>URL deve ser:</strong> <code>http://localhost:8082/funcionario</code>
+    </div>
+</div>
+
+<div class="section">
+    <h2>📋 Passo 3: Adicionar Novo Funcionário</h2>
+    <div class="step">
+        <strong>Você deve ver uma página com:</strong>
+        <ul>
+            <li>T��tulo "Funcionários Cadastrados"</li>
+            <li>Tabela com liste de funcionários</li>
+            <li>Um botão "Novo Funcionário" ou link similar</li>
+        </ul>
+        <strong>Ação:</strong> Clique em "Novo Funcionário"<br>
+        <strong>URL deve ser:</strong> <code>http://localhost:8082/funcionario/form-inserir</code>
+    </div>
+</div>
+
+<div class="section">
+    <h2>📋 Passo 4: Preencher o Formulário</h2>
+    <div class="step">
+        <strong>Preencha os seguintes campos:</strong>
+        <table border="1" style="width:100%; margin: 10px 0; border-collapse: collapse;">
+            <tr style="background: #f0f0f0;">
+                <th style="padding: 8px; text-align: left;">Campo</th>
+                <th style="padding: 8px; text-align: left;">Valor de Exemplo</th>
+            </tr>
+            <tr>
+                <td style="padding: 8px;"><strong>Nome Completo</strong></td>
+                <td style="padding: 8px;"><code>Ana Paula Silva</code></td>
+            </tr>
+            <tr>
+                <td style="padding: 8px;"><strong>Cargo</strong></td>
+                <td style="padding: 8px;"><code>Supervisora</code></td>
+            </tr>
+            <tr>
+                <td style="padding: 8px;"><strong>Usuário</strong></td>
+                <td style="padding: 8px;"><code>ana_paula</code></td>
+            </tr>
+            <tr>
+                <td style="padding: 8px;"><strong>Senha</strong></td>
+                <td style="padding: 8px;"><code>senha_ana123</code></td>
+            </tr>
+        </table>
+        <strong>Importante:</strong> Todos os campos são obrigatórios!
+    </div>
+    <div class="warning">
+        ⚠️ Se deixar algum campo em branco e clicar Salvar, você verá mensagens de erro em vermelho abaixo de cada campo inválido
+    </div>
+</div>
+
+<div class="section">
+    <h2>📋 Passo 5: Clicar Salvar</h2>
+    <div class="step">
+        <strong>Ação:</strong> Clique no botão "Salvar" ou "Enviar"<br>
+        <strong>O que deve acontecer:</strong>
+        <ol>
+            <li>A página deve redirecionar para a listagem de funcionários</li>
+            <li>🎉 Uma mensagem VERDE deve aparecer no topo, dizendo:
+                <div class="success">
+                    <strong>✓ Funcionário cadastrado com sucesso.</strong>
+                </div>
+            </li>
+            <li>A mensagem verde tem:
+                <ul>
+                    <li>Um ícone ✓ à esquerda</li>
+                    <li>Texto "Funcionário cadastrado com sucesso."</li>
+                    <li>Um botão × à direita para fechar</li>
+                </ul>
+            </li>
+            <li>A mensagem desaparece automaticamente após 5 segundos OU você pode clicar × para fechar manualmente</li>
+            <li>O novo funcionário aparece na tabela abaixo da mensagem</li>
+        </ol>
+    </div>
+</div>
+
+<div class="section">
+    <h2>✅ O que Você Verá</h2>
+    <div class="success">
+        <strong>Sucesso Visual:</strong><br>
+        A mensagem será exibida em GREEN com gradient, um ícone de sucesso ✓, e desaparecerá em 5 segundos com uma animação suave (fadeOut).
+    </div>
+</div>
+
+<div class="section">
+    <h2>❌ Se Algo Der Errado</h2>
+    <div class="warning">
+        <strong>Problema:</strong> Não aparece mensagem verde<br>
+        <strong>Verificar:</strong>
+        <ol>
+            <li>A aplicação está rodando? (veja Passo 1)</li>
+            <li>Todos os campos foram preenchidos?</li>
+            <li>Você conseguiu fazer login?</li>
+            <li>Verifique a console do navegador (F12) para erros JavaScript</li>
+            <li>Abra os Logs da aplicação em: <code>app.log</code> no diretório do projeto</li>
+        </ol>
+    </div>
+</div>
+
+<div class="section">
+    <h2>📝 Notas Adicionais</h2>
+    <ul>
+        <li><strong>Flash Attributes:</strong> A mensagem é enviada via Flash Attributes do Spring, que sobrevivem a um redirect</li>
+        <li><strong>Cookies:</strong> Certifique-se de que cookies estão habilitados no navegador</li>
+        <li><strong>Limpar Cache:</strong> Se a página não atualiza, pressione Ctrl+Shift+R para limpar cache</li>
+        <li><strong>Testes Múltiplos:</strong> Você pode cadastrar vários funcionários e ver a mensagem aparecer cada vez</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2>📐 Estrutura da Mensagem (HTML)</h2>
+    <pre style="background: #f0f0f0; padding: 10px; border-radius: 4px; overflow-x: auto;">
+&lt;div class="success-message" id="successMessage"&gt;
+    &lt;div class="success-content"&gt;
+        &lt;span class="success-icon"&gt;✓&lt;/span&gt;
+        &lt;span class="success-text"&gt;Funcionário cadastrado com sucesso.&lt;/span&gt;
+        &lt;button class="close-btn" onclick="closeMessage()"&gt;×&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+    </pre>
+</div>
+
+<div class="section">
+    <h2>🎨 Estilo da Mensagem (CSS)</h2>
+    <ul>
+        <li><strong>Cor:</strong> Gradiente verde (#10b981 → #059669)</li>
+        <li><strong>Border:</strong> 2px solid #047857</li>
+        <li><strong>Padding:</strong> 16px 20px</li>
+        <li><strong>Radius:</strong> 8px</li>
+        <li><strong>Sombra:</strong> 0 4px 12px rgba(16, 185, 129, 0.3)</li>
+        <li><strong>Animação entrada:</strong> slideDown (0.5s)</li>
+        <li><strong>Animação saída:</strong> fadeOut (0.3s)</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2>🚀 Conclusão</h2>
+    <p>Se você seguir todos os passos acima e a mensagem verde aparecer, <strong>TUDO ESTÁ FUNCIONANDO CORRETAMENTE!</strong></p>
+    <p>Caso contrário, verifique:</p>
+    <ul>
+        <li>Os logs da aplicação (<code>app.log</code>)</li>
+        <li>O console do navegador (F12)</li>
+        <li>Se a aplicação continua rodando</li>
+        <li>Se o banco de dados H2 está acessível</li>
+    </ul>
+</div>
+
+</body>
+</html>
+

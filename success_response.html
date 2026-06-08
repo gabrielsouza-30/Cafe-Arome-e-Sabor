@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastrar Funcionário</title>
+    <link rel="stylesheet"
+          href="/css/style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        Cadastrar Funcionário
+    </div>
+    <nav>
+        <a href="/funcionario">
+            Voltar
+        </a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <form action="/funcionario/salvar" method="POST">
+
+        <div class="input-group">
+            <label>Nome Completo</label>
+            <input type="text" placeholder="Nome completo" id="nome" name="nome" value="">
+            <span style="color: red; font-size: 0.9em;">Nome é obrigatório</span>
+        </div>
+
+        <div class="input-group">
+            <label>Cargo</label>
+            <input type="text" placeholder="Cargo do funcionário" id="cargo" name="cargo" value="">
+            <span style="color: red; font-size: 0.9em;">Cargo é obrigatório</span>
+        </div>
+
+        <div class="input-group">
+            <label>Usuário</label>
+            <input type="text" placeholder="Nome de usuário" id="usuario" name="usuario" value="">
+            <span style="color: red; font-size: 0.9em;">Usuário é obrigatório</span>
+        </div>
+
+        <div class="input-group">
+            <label>Senha</label>
+            <input type="password" placeholder="Senha" id="senha" name="senha" value="">
+            <span style="color: red; font-size: 0.9em;">Senha é obrigatória</span>
+        </div>
+
+        <button type="submit">
+            Salvar
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
+
+

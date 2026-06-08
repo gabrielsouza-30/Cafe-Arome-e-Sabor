@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Funcionários</title>
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        Funcionários
+    </div>
+    <nav>
+        <a th:href="@{/home}">
+            Voltar
+        </a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="section">
+
+        <h2>Funcionários Cadastrados</h2>
+
+        <!-- Mensagem de Sucesso com Animação -->
+        <div th:if="${mensagem}" class="success-message" id="successMessage">
+            <div class="success-content">
+                <span class="success-icon">✓</span>
+                <span class="success-text" th:text="${mensagem}"></span>
+                <button class="close-btn" onclick="closeMessage()">&times;</button>
+            </div>
+        </div>
+
+        <a th:href="@{/funcionario/form-inserir}">
+            Novo Funcionário
+        </a>
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Cargo</th>
+                <th>Usuário</th>
+                <th>Ações</th>
+            </tr>
+
+            <tr th:each="u : ${usuarios}">
+                <td th:text="${u.id}"></td>
+                <td th:text="${u.nome}"></td>
+                <td th:text="${u.cargo}"></td>
+                <td th:text="${u.usuario}"></td>
+                <td>
+                    <a th:href="@{/funcionario/{id}(id=${u.id})}">Ver</a> |
+                    <a th:href="@{/funcionario/{id}/form-alterar(id=${u.id})}">Editar</a> |
+                    <a th:href="@{/funcionario/{id}/deletar(id=${u.id})}">Deletar</a>
+                </td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+
+<script>
+    function closeMessage() {
+        const msg = document.getElementById('successMessage');
+        if (msg) {
+            msg.classList.add('fade-out');
+            setTimeout(() => {
+                msg.style.display = 'none';
+            }, 300);
+        }
+    }
+
+    // Auto-fechar a mensagem após 5 segundos
+    window.addEventListener('load', () => {
+        const msg = document.getElementById('successMessage');
+        if (msg) {
+            setTimeout(() => {
+                closeMessage();
+            }, 5000);
+        }
+    });
+</script>
+
+</html>

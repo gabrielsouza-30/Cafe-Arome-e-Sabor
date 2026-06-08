@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Principal</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <div class="logo">
+        Café Aroma & Sabor
+    </div>
+
+    <nav style="display: flex; align-items: center; gap: 20px;">
+        <span style="color: #5a341d; font-weight: 600;">
+            Olá, <span sec:authentication="name">Usuário</span>!
+        </span>
+
+        <form th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" style="background: none; border: none; color: #8a5b3d; padding: 0; margin: 0; font-size: 14px; cursor: pointer; width: auto; font-weight: 500;">
+                Sair
+            </button>
+        </form>
+    </nav>
+
+</header>
+
+<div class="container">
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h2>Funcionários</h2>
+
+            <p>Cadastro de funcionários.</p>
+
+            <a th:href="@{/funcionario}">
+                Acessar
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Produtos</h2>
+
+            <p>Controle e cadastro de produtos.</p>
+
+            <a th:href="@{/produto}">
+                Acessar
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Estoque</h2>
+
+            <p>Entrada e saída de produtos.</p>
+
+            <a th:href="@{/estoque}">
+                Acessar
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Histórico</h2>
+
+            <p>Histórico de movimentações.</p>
+
+            <a th:href="@{/historico}">
+                Acessar
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

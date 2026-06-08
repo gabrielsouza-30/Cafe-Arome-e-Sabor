@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Estoque</title>
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        Gestão de Estoque
+    </div>
+    <nav>
+        <a th:href="@{/home}">
+            Voltar
+        </a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="section">
+
+        <h2>Movimentações de Estoque</h2>
+
+        <div th:if="${mensagem}" style="background:#e6ffed;border:1px solid #b6f0c7;padding:10px;margin:10px 0;color:#256029;">
+            <span th:text="${mensagem}"></span>
+        </div>
+
+        <a th:href="@{/estoque/form-inserir}">
+            Nova Movimentação
+        </a>
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Produto</th>
+                <th>Tipo</th>
+                <th>Quantidade</th>
+                <th>Data</th>
+                <th>Usuário</th>
+                <th>Ações</th>
+            </tr>
+
+            <tr th:each="m : ${movimentacoes}">
+                <td th:text="${m.id}"></td>
+                <td th:text="${m.produto?.nome}"></td>
+                <td th:text="${m.tipo}"></td>
+                <td th:text="${m.quantidade}"></td>
+                <td th:text="${m.data}"></td>
+                <td th:text="${m.usuario?.nome}"></td>
+                <td>
+                    <a th:href="@{/estoque/{id}(id=${m.id})}">Ver</a> |
+                    <a th:href="@{/estoque/{id}/form-alterar(id=${m.id})}">Editar</a> |
+                    <a th:href="@{/estoque/{id}/deletar(id=${m.id})}">Deletar</a>
+                </td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

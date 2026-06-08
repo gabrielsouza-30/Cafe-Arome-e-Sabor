@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Alterar Movimentação</title>
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        Alterar Movimentação de Estoque
+    </div>
+    <nav>
+        <a th:href="@{/estoque}">
+            Voltar
+        </a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <form th:action="@{/estoque/{id}/atualizar(id=${movimentacaoEstoque.id})}" th:object="${movimentacaoEstoque}" method="POST">
+
+        <div class="input-group">
+            <label>Produto</label>
+            <select name="produtoId">
+                <option value="">Selecione um produto</option>
+                <option th:each="p : ${produtos}" th:value="${p.id}" th:text="${p.nome}" th:selected="${movimentacaoEstoque != null and movimentacaoEstoque.produto != null and movimentacaoEstoque.produto.id == p.id}"></option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Usuário</label>
+            <select name="usuarioId">
+                <option value="">Selecione um usuário</option>
+                <option th:each="u : ${usuarios}" th:value="${u.id}" th:text="${u.nome}" th:selected="${movimentacaoEstoque != null and movimentacaoEstoque.usuario != null and movimentacaoEstoque.usuario.id == u.id}"></option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Tipo de Movimentação</label>
+            <select th:field="*{tipo}">
+                <option value="">Selecione o tipo</option>
+                <option value="Entrada" th:selected="${movimentacaoEstoque.tipo == 'Entrada'}">Entrada</option>
+                <option value="Saída" th:selected="${movimentacaoEstoque.tipo == 'Saída'}">Saída</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Quantidade</label>
+            <input type="number" th:field="*{quantidade}" placeholder="Quantidade" required>
+        </div>
+
+        <div class="input-group">
+            <label>Data</label>
+            <input type="date" th:field="*{data}" required>
+        </div>
+
+        <button type="submit">
+            Atualizar
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
+
